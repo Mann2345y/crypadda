@@ -1,6 +1,8 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { connection } from "next/server";
 import { API } from "@/constants/api";
+import { SITE_NAME, SITE_URL } from "@/constants/site";
 import { callApi } from "@/lib/callApi";
 import { formatCompact, formatCompactDollars, timeAgo } from "@/lib/format";
 import { getTopCoins, toSearchCoins } from "@/lib/topCoins";
@@ -15,6 +17,16 @@ import {
   TableSkeleton,
 } from "@/Reusables/Skeletons";
 import Watchlist from "@/Reusables/Watchlist";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+// Tells search engines what to call the site in their results.
+const WEBSITE_JSON_LD = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE_NAME,
+  url: `${SITE_URL}/`,
+});
 
 const HomeSearch = async () => {
   const { data } = await getTopCoins();
@@ -92,6 +104,10 @@ export default async function Home() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: WEBSITE_JSON_LD }}
+      />
       <section className="flex w-full flex-col justify-between gap-6 px-[5%] pt-6 pb-8 lg:flex-row lg:items-center">
         <div>
           <h1 className="text-[1.75em] md:text-[2.25em]">

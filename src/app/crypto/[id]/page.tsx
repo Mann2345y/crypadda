@@ -62,6 +62,8 @@ export async function generateMetadata({
   return {
     title: `${coin.name} (${coin.symbol}) price`,
     description: `${coin.name} price in US dollars, with a price chart, market cap, trading volume and supply.`,
+    // Leaves out ?time=, so all chart periods count as one page.
+    alternates: { canonical: `/crypto/${id}` },
   };
 }
 

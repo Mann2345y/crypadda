@@ -9,7 +9,13 @@ import LoadError from "@/Reusables/LoadError";
 import NewsGrid from "@/Reusables/NewsGrid";
 import { NewsSkeleton } from "@/Reusables/Skeletons";
 
-export const metadata: Metadata = { title: "News" };
+export const metadata: Metadata = {
+  title: "Latest crypto news",
+  description:
+    "The latest cryptocurrency news from many publishers in one place. Pick a coin to see only the stories about it.",
+  // Filtered and longer lists count as this one in search results.
+  alternates: { canonical: "/news" },
+};
 
 const PAGE_SIZE = 15;
 

@@ -11,7 +11,13 @@ import { getTopCoins, toSearchCoins } from "@/lib/topCoins";
 import CoinSearch from "@/Reusables/CoinSearch";
 import CryptoList from "./CryptoList";
 
-export const metadata: Metadata = { title: "Coins" };
+export const metadata: Metadata = {
+  title: "Cryptocurrency prices",
+  description:
+    "Cryptocurrency prices in US dollars, with market cap, 24h trading volume and 24h change. Sort the list or search the top 100 coins.",
+  // Sorted and later pages count as this one in search results.
+  alternates: { canonical: "/crypto" },
+};
 
 interface CryptoPageProps {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
